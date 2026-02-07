@@ -1,0 +1,13 @@
+services:
+  web:
+    build: "."
+    ports:
+      - "80:5000"
+    volumes:
+      - "./uploads:/var/www/uploads"
+    depends_on:
+      - "redis"
+  redis:
+    image: "redis:alpine"
+    ports:
+      - "6379:6379"
